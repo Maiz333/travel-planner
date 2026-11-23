@@ -2,11 +2,13 @@
   <header class="navbar">
     <router-link to="/home" class="logo">
       <span class="logo-icon">✈</span>
-      TRAVEL APP
+      TRAVEL PLANNER
     </router-link>
 
     <nav class="nav-links">
       <router-link to="/home">SĀKUMS</router-link>
+
+      <router-link to="/route-planner">MARŠRUTI</router-link>
 
       <router-link to="/saved-plans">
         SAGLABĀTIE PLĀNI
@@ -129,7 +131,7 @@ const logout = () => {
 }
 
 .logo-icon {
-  color: #8b7dff;
+  color: #25d0bc;
 }
 
 .nav-links {
@@ -147,7 +149,7 @@ const logout = () => {
 
 .nav-links a:hover,
 .nav-links .router-link-active {
-  color: #7b68ff;
+  color: #25c6b4;
 }
 
 .admin-link {
@@ -177,7 +179,7 @@ const logout = () => {
 
 .logout-btn {
   border: none;
-  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  background: linear-gradient(135deg, #11acac, #0b918e);
   color: white;
   padding: 14px 20px;
   border-radius: 14px;

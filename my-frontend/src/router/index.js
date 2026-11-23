@@ -6,6 +6,7 @@ import Home from '../views/Home.vue'
 import SavedPlans from '../views/SavedPlans.vue'
 import About from '../views/About.vue'
 import Admin from '../views/Admin.vue'
+import JourneyPlanner from '../views/JourneyPlanner.vue'
 
 const routes = [
   {
@@ -24,6 +25,15 @@ const routes = [
     path: '/home',
     component: Home,
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/route-planner',
+    component: JourneyPlanner,
+    meta: { requiresAuth: true }
+  },
+  {
+  path: '/journey-planner',
+  redirect: '/route-planner'
   },
   {
     path: '/saved-plans',
