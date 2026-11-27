@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Http\Controllers\ItinerarySegmentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -660,3 +661,11 @@ Route::get('/admin/stats', function (Request $request) {
         'plans_by_user' => $plansByUser,
     ]);
 })->middleware('auth:sanctum');
+
+// ITINERARY SEGMENTS: access is restricted to the plan owner in the controller.
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/plans/{planId}/segments', [ItinerarySegmentController::class, 'index']);
+    Route::post('/plans/{planId}/segments', [ItinerarySegmentController::class, 'store']);
+    Route::put('/plans/{planId}/segments/{segmentId}', [ItinerarySegmentController::class, 'update']);
+    Route::delete('/plans/{planId}/segments/{segmentId}', [ItinerarySegmentController::class, 'destroy']);
+});
